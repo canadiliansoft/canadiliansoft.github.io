@@ -16,7 +16,7 @@ a{color:#b47a35}strong{font-weight:700}
 </head>
 <body>
 <h1>Cinecase - Privacy Policy</h1>
-<p class="muted"><em>Last updated: 2 November 2026</em></p>
+<p class="muted"><em>Last updated: 22 December 2026</em></p>
 
 <p>Cinecase ("the app", "we") is a local-first movie/Blu-ray collection app. This policy explains what data the app handles, where it goes, and the choices you have. <strong>In plain terms: your collection lives on your device unless you choose Google Drive sync; optional Google sign-in for shared scan lookups does not send your collection to us. We do not store or sell your library.</strong></p>
 
@@ -45,8 +45,7 @@ a{color:#b47a35}strong{font-weight:700}
 </ul>
 
 <h2>Third-party services the app uses</h2>
-
-<p><strong>1. Cinecase metadata lookup service</strong> - When you search for a title, scan a disc, or view a library someone shared with you, the app may contact Cinecase's lookup service to resolve public movie or barcode metadata while keeping third-party API keys off your device. For cached barcode matches, the service receives the barcode number. The service stores shared public barcode-to-movie mappings so the same disc can resolve faster for future users. To keep the service available and prevent abuse, the lookup service records a one-way hash of your IP address and a one-way hash of the search text for each title-search request, together with the date. The raw IP address and raw search text are not stored, these hashes are not linked to your Cinecase identity or collection, and they are used only to apply rate limits.</p>
+<p><strong>1. Cinecase metadata lookup service</strong> - When you search for a title, scan a disc, or view a library someone shared with you, the app may contact Cinecase's lookup service to resolve public movie or barcode metadata while keeping third-party API keys off your device. For cached barcode matches, the service receives the barcode number. The service stores shared public barcode-to-movie mappings so the same disc can resolve faster for future users. To keep the service available and prevent abuse, the lookup service records a one-way hash of your IP address for title-search and first-time barcode-resolution requests, and a one-way hash of the search text for title searches, together with the date. A barcode-resolution rate-limit row also contains the public barcode number. The raw IP address and raw search text are not stored, these hashes are not linked to your Cinecase identity or collection, and they are used only to apply rate limits.</p>
 
 <p>The app also checks short cast lists in the background after launch. For each eligible film or TV series, it sends its public TMDb ID and media type to the lookup service, which requests public cast credits from TMDb. These requests carry no Google identity, shelf names, notes, ratings, or collection backup. Public cast responses may be cached for reuse. Uncached requests use the same abuse limits as title search, including a hashed IP address and a hashed lookup key with the date. Assessment and retry records stay on your device.</p>
 
@@ -80,19 +79,26 @@ a{color:#b47a35}strong{font-weight:700}
 
 <h2>Contacting support from inside the app</h2>
 <p>The <strong>Contact support</strong> row in Settings prepares a bug report or question and hands it to <strong>your own email app</strong>. Cinecase does not send it or save a copy to storage: the message goes from your mail account to ours the same way any other email you write does, and you can edit or delete any part of it first.</p>
+
 <p>To save a round trip, the message is prefilled with technical details: the app version, your platform and OS version, your locale and text size, which shelf theme and display mode you use, whether Pro is unlocked, in Cinecase 1.10 and later whether the app store was able to offer Pro (a status plus fixed store or purchase error codes, never a purchase or account identifier), your cloud-sync status, and a count of how many films and libraries you have. In Cinecase 2.0.2 and later, technical details also describe the reporting entry point, a fixed lookup failure code when available, screen size and orientation, the selected library's position (not its name), row counts before and after filtering, wishlist or visitor mode, filter flags and fixed choices, and sorting. Search text, custom filter values and library names are not added to these details. The composer keeps your report in memory while open so you can return from email without losing it, and asks before discarding nonempty text. It may also include the first line of the last few errors the app recorded. Those error notes are kept only in memory, are never written to storage, and are discarded when the app closes unless you send them.</p>
+
 <p><strong>In Cinecase 1.10 and later, the technical details are built to leave out movie titles, barcodes, ratings, reviews, shelf contents and account identifiers.</strong> Your sync status is described only as signed in or not, sync on or off, and a fixed status message such as "Synced just now", and the app strips links, email addresses, file paths, quoted text and long numbers it can recognise from error lines before keeping them. It cannot recognise every identifier, so read the text before you send it.</p>
+
 <p>In earlier versions, the cloud-sync status can show the email address of the Google account you signed in with, and error lines are kept as the app recorded them, so they can contain anything an error message named, such as a title or a file name.</p>
+
 <p>Tap "What will be sent" in that screen to read the exact text before sending. If you attach a backup file yourself, that file contains your collection as described under "Sharing your collection" below.</p>
+
 <p>If you start a report from a failure, using the <strong>Report this</strong> link that appears when a barcode lookup or a title search does not work, the message is prefilled with what failed: the barcode that was scanned, or the words you searched for, plus the error the app showed. That text sits in the editable part of the message, above the technical details, so you can change or delete it before sending.</p>
 
 <h2>Sharing your collection</h2>
-<p>Export and "share my shelf" features send a file (JSON, CSV, XML, PDF, or image), and "Share wishlist" (Cinecase 1.10 and later) sends a plain-text list of your wishlist titles, which can include each title's year, release type, format and edition, <strong>only when you choose to</strong>, through your device's standard share sheet, to the destination you pick. Once you have shared a file, what happens to it is up to you and whoever you sent it to: Cinecase cannot recall or expire a file that has already left your device.</p>
+<p>Export and "share my shelf" features send a file (JSON, CSV, XML, PDF, or image), and "Share wishlist" (Cinecase 1.10 and later) sends a plain-text list of your wishlist titles, which can include each title's year, release type, format, collector line and spine number, and edition, <strong>only when you choose to</strong>, through your device's standard share sheet, to the destination you pick. Once you have shared a file, what happens to it is up to you and whoever you sent it to: Cinecase cannot recall or expire a file that has already left your device.</p>
 
 <h2 id="shared-libraries">Sharing a library with someone</h2>
 <p><strong>Share my library</strong> makes a Cinecase library file (<code>.cinecase</code>) of one of your libraries, or all of them, that someone else can browse in Cinecase as a read-only shelf. Nothing is sent until you pick a destination in your device's share sheet, and the file goes from your device to that destination, not through Cinecase's servers.</p>
+
 <p><strong>What the file contains:</strong> the library's name, your shelf finish, the date and time it was made, and, for each title you own in it, the title, year, format, edition, shelf name, the box set it belongs to, and your own custom cover photo if it has one (resized, without the photo's metadata). It does <strong>not</strong> include your wishlist, notes, prices, ratings, reviews, watched state, loans, barcodes, account details or Google identity. It carries a random identifier for that library, so that a newer copy you send later replaces the older one on the recipient's device. The same identifier goes to everyone you share that library with, so people who compare files could tell they came from the same library. As with any file you share, Cinecase cannot recall a copy once sent.</p>
-<p><strong>When you receive one:</strong> Cinecase asks before saving a library file you open. The copy is kept in Cinecase's private storage, separate from your own collection: it is never added to your libraries, JSON backups, exports or Google Drive sync, and no one can change your collection through it. While you view a shared library, your Cinecase looks up posters for titles that have no cover photo. It sends each title and year from the file, up to 150 per visit, to Cinecase's lookup service, which searches TMDb for them. These are handled like the title searches in section 1: the service keeps a hashed IP address and hashed search text with the date for rate limits, and the searches count toward the daily search allowance for your connection's IP address. The poster results are stored beside the copy. Removing the copy deletes it and its poster results; poster images already downloaded may stay in the on-device poster cache until the cache is pruned, you clear Cinecase's data, or you uninstall it.</p>
+
+<p><strong>When you receive one:</strong> Cinecase asks before saving a library file you open. The copy is kept in Cinecase's private storage, separate from your own collection: it is never added to your libraries, JSON backups, exports or Google Drive sync, and no one can change your collection through it. While you view a shared library, your Cinecase looks up posters for titles that have no cover photo. It sends each title and year from the file, up to 300 per visit, to Cinecase's lookup service, which searches TMDb for them. These are handled like the title searches in section 1: the service keeps a hashed IP address and hashed search text with the date for rate limits, and the searches count toward the daily search allowance for your connection's IP address. The poster results are stored beside the copy. Removing the copy deletes it and its poster results; poster images already downloaded may stay in the on-device poster cache until the cache is pruned, you clear Cinecase's data, or you uninstall it.</p>
 
 <h2 id="data-deletion">Your choices and data deletion</h2>
 <ul>
@@ -109,11 +115,13 @@ a{color:#b47a35}strong{font-weight:700}
 <h2>Children</h2>
 <p>Cinecase is not directed at children under 13 or the equivalent minimum age in your country, and we do not knowingly collect data from them.</p>
 
+<h2>Terms of use</h2>
+<p>Our <a href="../terms-of-use/">Terms of Use</a> restrict reverse engineering of Cinecase and its lookup service, and scraping of the shared scan database, subject to the exceptions explained there.</p>
+
 <h2>Changes to this policy</h2>
 <p>We may update this policy as the app evolves. Material changes will be reflected by the "Last updated" date above and, where appropriate, noted in the app or store listing.</p>
 
 <h2>Contact</h2>
 <p>Questions about privacy? Email <strong>canadiliansoft@gmail.com</strong>.</p>
-
 </body>
 </html>
