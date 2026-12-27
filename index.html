@@ -14,374 +14,145 @@
   <link rel="canonical" href="https://canadilian.com/">
   <title>Cinecase | Free DVD Profiler XML import & movie collection app</title>
   <link rel="icon" href="assets/cinecase-app-icon.webp">
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #f7ead4;
-      --muted: #c8b9a4;
-      --amber: #e4a657;
-      --amber-soft: #ffd89d;
-      --walnut: #2a190f;
-      --panel: rgba(39, 25, 17, .78);
-      --line: rgba(255, 221, 174, .15);
-      --shadow: 0 30px 80px rgba(0, 0, 0, .42);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(163, 92, 38, .22), transparent 32rem),
-        linear-gradient(180deg, #120c08 0%, #1a100b 54%, #0d0907 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-    }
-
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid var(--line);
-      background: rgba(16, 10, 7, .84);
-      backdrop-filter: blur(18px);
-    }
-
-    nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-weight: 850;
-      letter-spacing: .08em;
-    }
-
-    .brand img { width: 42px; height: 42px; border-radius: 11px; }
-    .nav-links { display: flex; gap: 22px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
-
-    .hero {
-      min-height: 790px;
-      display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      align-items: center;
-      gap: clamp(36px, 7vw, 92px);
-      padding: 72px 0 88px;
-    }
-
-    .eyebrow {
-      margin: 0 0 18px;
-      color: var(--amber-soft);
-      font-size: 0.8125rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3 { line-height: 1.04; }
-    h1 {
-      margin: 0;
-      max-width: 720px;
-      font-size: clamp(3rem, 7vw, 5.375rem);
-      letter-spacing: -.045em;
-    }
-
-    .lead {
-      max-width: 620px;
-      margin: 26px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.125rem, 2vw, 1.375rem);
-    }
-
-    .promise {
-      margin: 26px 0 0;
-      padding-left: 17px;
-      border-left: 3px solid var(--amber);
-      font-weight: 750;
-    }
-
-    .store-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 32px; }
-    .store-badge-link {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 12px;
-      transition: transform .18s ease;
-    }
-    .store-badge-link:hover {
-      transform: translateY(-2px);
-    }
-    .store-badge-link:focus-visible {
-      outline: 3px solid var(--amber);
-      outline-offset: 1px;
-    }
-    .store-badge { display: block; height: auto; }
-    .store-badge-app { width: 180px; aspect-ratio: 119.66407 / 40; }
-    .store-badge-google { width: 208px; }
-
-    .hero-art {
-      position: relative;
-      isolation: isolate;
-    }
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      inset: 12% 8%;
-      z-index: -1;
-      border-radius: 48%;
-      background: rgba(226, 151, 66, .12);
-      filter: blur(70px);
-    }
-    .hero-art .hero-composite {
-      width: min(100%, 610px);
-      height: auto;
-      margin: 0 auto;
-      border: 0;
-      border-radius: 18px;
-      box-shadow: none;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 94%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 94%, transparent);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
-    }
-
-    section { padding: 96px 0; }
-    .section-head { max-width: 760px; margin-bottom: 46px; }
-    h2 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.875rem); letter-spacing: -.035em; }
-    .section-head p { margin: 18px 0 0; color: var(--muted); font-size: 1.1875rem; }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .feature {
-      min-height: 190px;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      background: linear-gradient(145deg, rgba(65, 39, 24, .78), rgba(29, 18, 12, .76));
-    }
-    .feature span { color: var(--amber); font-size: 0.8125rem; font-weight: 850; letter-spacing: .08em; }
-    .feature h3 { margin: 18px 0 0; font-size: 1.4375rem; }
-    .feature p { margin: 10px 0 0; color: var(--muted); }
-    .feature-major {
-      grid-column: 1 / -1;
-      min-height: 0;
-      background: linear-gradient(120deg, rgba(132, 76, 31, .9), rgba(40, 23, 14, .82));
-    }
-    .feature-major h3 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
-    .feature-major p { max-width: 800px; font-size: 1.0625rem; }
-
-    .free-panel {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 48px;
-      align-items: center;
-      padding: clamp(28px, 6vw, 70px);
-      border: 1px solid rgba(255, 220, 171, .19);
-      border-radius: 30px;
-      background:
-        radial-gradient(circle at 88% 12%, rgba(231, 164, 80, .21), transparent 18rem),
-        linear-gradient(135deg, #3b2315, #1b110c 65%);
-      box-shadow: var(--shadow);
-    }
-    .free-panel p { color: var(--muted); font-size: 1.125rem; }
-    .price-note {
-      padding: 24px;
-      border-radius: 20px;
-      background: rgba(8, 5, 4, .34);
-      border: 1px solid var(--line);
-    }
-    .price-note strong { font-size: 1.5rem; }
-    .price-note ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
-
-    footer {
-      padding: 42px 0 54px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-    .footer-row { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
-    .trademark-credit { margin-top: 16px; font-size: 0.75rem; }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 56px; }
-      .hero-copy { text-align: center; }
-      .lead { margin-inline: auto; }
-      .promise { display: inline-block; text-align: left; }
-      .store-actions { justify-content: center; }
-      .hero-art .hero-composite { width: min(100%, 560px); }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .free-panel { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 1160px); }
-      .hero { min-height: auto; padding: 48px 0 66px; }
-      section { padding: 72px 0; }
-      .feature-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  .migration-cta {display:block; margin-top:26px;padding:18px 20px;border:1px solid var(--amber);border-radius:14px;background:#352315;text-decoration:none}.migration-cta span {display:block;color:var(--muted);font-size:0.875rem}.migration-cta strong {display:block;color:var(--amber-soft);font-size:1.125rem}.migration-cta strong span {display:inline;color:inherit}.hero {min-height:740px;padding:50px 0 65px}h1{font-size:clamp(3rem,6.1vw,4.875rem)}:focus-visible{outline:3px solid #ffd89d;outline-offset:5px}
-</style>
-  <link rel="stylesheet" href="interactive.css?v=8">
-  <script src="interactive.js?v=8" defer></script>
-  <link rel="stylesheet" href="/tutorials/tutorials.css">
+<link rel="stylesheet" href="/assets/archive/archive.css">
+<script defer src="/assets/archive/archive.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#top">
-        <img src="assets/cinecase-app-icon.webp" width="42" height="42" alt="">
-        <span>CINECASE</span>
-      </a>
-      <div class="nav-links">
-        <a href="#tour">Explore the app</a>
-        <a href="#features">Features</a>
-        <a href="#migration">Switch to Cinecase</a>
-        <a href="#free">Free and Pro</a>
-        <a href="/tutorials/">Tutorials</a>
-        <a href="privacy-policy/">Privacy</a>
-      </div>
-      <details class="mobile-nav"><summary>Menu</summary>      <div class="mobile-nav-links">
-        <a href="#tour">Explore the app</a>
-        <a href="#features">Features</a>
-        <a href="#migration">Switch to Cinecase</a>
-        <a href="#free">Free and Pro</a>
-        <a href="/tutorials/">Tutorials</a>
-        <a href="privacy-policy/">Privacy</a>
-      </div></details>
-    </nav>
-  </header>
-
-  <main id="top">
-    <div class="hero wrap" id="main-content" tabindex="-1">
-      <div class="hero-copy">
-        <p class="eyebrow">For people who still buy the disc</p>
-        <h1>Your collection.<br>Your next chapter.</h1>
-        <p class="lead">A home for the films you own. Browse real cases, keep your box sets together, and find tonight's movie on your own shelf.</p>
-        <a class="migration-cta" href="#migration"><span>Moving from DVD Profiler?</span><strong>Import DVD Profiler XML for free <span aria-hidden="true">↗</span></strong></a>
-        <p class="promise">Free core. Free imports and exports. Optional lifetime Pro.</p>
-        <div class="store-actions" aria-label="Store availability">
+<body id="top">
+<header><nav><a href="#top" class="brand"><img src="/assets/cinecase-app-icon.webp" alt="">Cinecase</a>
+<div id="links"><a href="#tour">Add movies</a><a href="#features">Organize</a><a href="#night">Movie Night</a><a href="#free">Free and Pro</a><a href="/tutorials/">Tutorials</a></div>
+<a class="cta" href="#download">Get Cinecase free ↗</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></nav><div id="progress" aria-hidden="true"></div></header>
+<main>
+<section id="hero" class="split">
+<div class="intro"><div class="kicker">For people who still buy the disc</div>
+<h1>Your collection.<br><i>Your next chapter.</i></h1>
+<p>A home for the films you own. Browse your collection by cover or spine, keep your box sets together, and find tonight's movie on your own shelf.</p>
+<div class="store-actions" aria-label="Store availability">
           <a class="store-badge-link" href="https://play.google.com/store/apps/details?id=com.blurayshelf.movie_shelf" target="_blank" rel="noopener noreferrer" aria-label="Get Cinecase on Google Play">
-            <img class="store-badge store-badge-google" src="assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+            <img class="store-badge store-badge-google" src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
           </a>
           <a class="store-badge-link" href="https://apps.apple.com/app/id6789741630" target="_blank" rel="noopener noreferrer" aria-label="Download Cinecase on the App Store">
-            <img class="store-badge store-badge-app" src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
+            <img class="store-badge store-badge-app" src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
           </a>
         </div>
-      </div>
-      <div class="hero-art">
-        <div class="hero-composite" role="img" aria-label="Cinecase 2.0 on two phones: wooden doors opening onto the shelf, and a shelf of movie cases">
-          <img class="hero-background" src="assets/hero-2.0.webp" width="1000" height="1250" fetchpriority="high" alt="">
+<small>Free core. Free imports and exports. Optional lifetime Pro.</small>
+<a href="#migration" class="import" data-guide="migration">Moving from DVD Profiler? <strong>Import DVD Profiler XML for free ↗</strong></a></div>
+<div class="showcase">
+<button class="tablet" id="enlarge" aria-label="Enlarge the Cinecase shelf preview" aria-haspopup="dialog">
+  <span class="glass">
+    <picture><source media="(max-width:540px)" srcset="/assets/archive/tall-covers.webp"><img src="/assets/archive/wide-covers.webp" alt="Main Shelf in Covers view"></picture>
+    <picture aria-hidden="true"><source media="(max-width:540px)" srcset="/assets/archive/tall-spines.webp"><img src="/assets/archive/wide-spines.webp" alt="Main Shelf in Spines view"></picture>
+  </span>
+</button>
+<div class="hint" role="group" aria-label="Preview the sample shelf">
+  <button class="key mode" aria-pressed="true">Covers</button>
+  <button class="key mode" aria-pressed="false">Spines</button>
+  <button class="key" id="expand">Enlarge <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg></button>
+</div>
+</div>
+<dialog id="zoom" aria-label="Sample collection preview">
+  <div class="zoom-keys">
+    <button class="key mode" aria-pressed="true">Covers</button>
+    <button class="key mode" aria-pressed="false">Spines</button>
+    <button class="key" id="closer" autofocus>Close</button>
+  </div>
+  <div class="pan" tabindex="0" aria-label="Scroll to explore the enlarged shelf"><img id="large" alt="Cinecase sample shelf"></div>
+</dialog>
+</section>
+<div class="formats"><span>Blu-ray</span><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0"/></svg><span>DVD</span><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0"/></svg><span>4K UHD</span><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0"/></svg><span>Steelbooks</span><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0"/></svg><span>Box sets</span></div>
+<section class="chapter" id="tour">
+<div class="story">
+<div class="cue"><b>01</b><span>Build your collection</span></div>
+<h2>Your first disc.<br><i>Or your first 1,000.</i></h2><div class="choices" role="group" aria-label="Add your movies"><button class="key" aria-pressed="true">Import a file</button><button class="key" aria-pressed="false">Scan a stack</button></div><div class="layers copy" aria-live="polite"><div aria-hidden="false"><p>Already cataloged your films? Bring your DVD Profiler XML into Cinecase for free, without rescanning a single disc.</p>
+<button class="guide-link" data-guide="migration">See how to import ↗</button></div><div aria-hidden="true"><p>Use a barcode when it works, or search by title when a j-card or code is missing.</p><small>Single scans are free. Batch scanning is part of Pro.</small></div></div><a href="#features" class="onward">Find a place for every disc<span aria-hidden="true">↓</span></a></div>
+<div class="visual"><div class="layers stage"><div aria-hidden="false"><div class="folder"><button class="folder-open" aria-label="Open the DVD Profiler import guide" data-guide="migration"></button>
+<div class="file-back"></div><div class="sheet"><span>DVD Profiler</span><strong>XML</strong><div class="rules"></div></div>
+<div class="prints"></div>
+<div class="pocket">
+<svg class="folds" viewBox="0 0 480 280" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="side-paper" x2="0" y2="1">
+      <stop stop-color="#ffdc94"/><stop offset="1" stop-color="#b47236"/>
+    </linearGradient>
+    <linearGradient id="front-paper" x2=".4" y2="1">
+      <stop stop-color="#ffe7ad"/><stop offset="1" stop-color="#e1a45c"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0 L240 159 L480 0 V280 H0Z" fill="url(#side-paper)" stroke="#ffeebc" stroke-width="3"/>
+  <path d="M0 274 L220 111 Q240 97 260 111 L480 274 V280 H0Z" fill="#60300a" opacity=".25"/>
+  <path d="M0 280 L220 120 Q240 105 260 120 L480 280Z" fill="url(#front-paper)" stroke="#ffe7af" stroke-width="2"/>
+</svg>
+<span class="file-no">CINECASE &nbsp; / &nbsp; 01</span><b>My collection</b><div class="imprint">IMPORT</div></div>
+</div></div><div aria-hidden="true"><div class="phone demo"><div id="batch">
+<strong>Batch scan</strong><small>Interactive sample</small>
+<div class="barcode"></div>
+<div id="results" aria-live="polite"></div>
+<button class="key" id="scan">Scan sample stack</button>
+</div></div></div></div></div>
+</section>
+<section id="features" class="chapter reverse">
+<div class="story">
+<div class="cue"><b>02</b><span>Organize your shelf</span></div>
+<h2>Your shelf.<br><i>At a glance.</i></h2><div class="choices" role="group" aria-label="Explore your shelf"><button class="key" aria-pressed="true">Search</button><button class="key" aria-pressed="false">Box sets</button><button class="key" aria-pressed="false">Stats</button></div><div class="layers copy" aria-live="polite"><div aria-hidden="false"><p>Track history, ratings, favourites, notes, and loans. Search titles, actors, and directors.</p></div><div aria-hidden="true"><p>Keep trilogies, franchises, and box sets together without losing the individual movies.</p><p>Your main shelf and Collections are free. Extra libraries are part of Pro.</p></div><div aria-hidden="true"><p>See your collection from a new angle. Explore your formats, genres, decades, and watch history.</p><small>Share a Stats card for free. With Pro, choose up to eight stats to show.</small></div></div><a href="#night" class="onward">Pick something to watch<span aria-hidden="true">↓</span></a></div>
+<div class="visual still"><div class="phone"><div class="layers "><div aria-hidden="false"><img loading="lazy" width="1320" height="2868" src="/assets/archive/search.jpg" alt="Searching the collection for a movie by title"></div><div aria-hidden="true"><img loading="lazy" width="1320" height="2868" src="/assets/archive/07-collection.webp" alt="Three films inside The Lord of the Rings Trilogy"></div><div aria-hidden="true"><img loading="lazy" width="1320" height="2868" src="/assets/archive/09-stats.webp" alt="Main Shelf statistics"></div></div></div><div class="layers caption" aria-live="polite"><div aria-hidden="false"><small>Blade Runner 2049</small><strong>4K UHD · 2017</strong></div><div aria-hidden="true"><small>One box set</small><strong>3 films</strong></div><div aria-hidden="true"><small>Main shelf</small><strong>23 of 30 watched</strong></div></div></div>
+</section>
+<section id="night" class="chapter">
+<div class="story">
+<div class="cue"><b>03</b><span>Movie Night</span></div>
+<h2>So, what’s<br><i>on tonight?</i></h2>
+<div class="layers copy" aria-live="polite"><div aria-hidden="false"><p>Start with unwatched films, narrow the choice, and reveal one equal-odds pick. Films inside Collections stay individually eligible.</p><small>Keep a pick for later in Up Next.</small></div><div aria-hidden="true"><p>Tonight’s pick is <strong>The Matrix Reloaded</strong>. Cinecase even tells you which case to pull from the shelf.</p><small>In The Ultimate Matrix Collection</small></div><div aria-hidden="true"><p>Another night? Keep the film in Up Next with the rest of your watch queue. Drag titles into order and see how long the lineup will take.</p><small>One queue is free. Pro adds separate queues.</small></div></div>
+<button class="button" id="showtime">Reveal the sample pick</button>
+<a href="#free" class="onward">Make the shelf yours<span aria-hidden="true">↓</span></a></div>
+<div class="visual still"><div class="lights" aria-hidden="true"></div><div class="phone"><div class="layers "><div aria-hidden="false"><img loading="lazy" width="1320" height="2868" src="/assets/archive/03-movie-night-setup.webp" alt="Set the movie length and mood"></div><div aria-hidden="true"><img loading="lazy" width="1320" height="2868" src="/assets/archive/04-movie-night-reveal.webp" alt="The Matrix Reloaded picked from the sample collection"></div><div aria-hidden="true"><img loading="lazy" width="1320" height="2868" src="/assets/archive/05-up-next.webp" alt="The selected film at the top of Up Next"></div></div></div>
+<div class="ticket" aria-hidden="true"><span>Cinecase</span><strong>Movie Night</strong><div class="bars"></div><span>Admit one</span></div></div>
+</section>
+<section class="chapter reverse" id="free">
+<div class="story">
+<div class="cue"><b>04</b><span>Free and Pro</span></div>
+<h2>Same collection.<br><i>Your kind of shelf.</i></h2>
+<p>Your main shelf, imports and exports are free. One optional Pro purchase adds extra libraries, batch scanning and nine more finishes.</p>
+<p class="sample-label">Try a shelf finish</p>
+<div class="choices" role="group" aria-label="Preview shelf finishes"><button class="key" aria-pressed="true">Walnut</button><button class="key" aria-pressed="false">Black Ash</button><button class="key" aria-pressed="false">Glass</button><button class="key" aria-pressed="false">Retro</button></div>
+<button class="guide-link" data-guide="plans">Compare Free and Pro ↗</button>
+<a href="#download" class="onward">Start your collection<span aria-hidden="true">↓</span></a></div>
+<div class="visual finishes"><div class="layers gallery"><div aria-hidden="false"><div class="frame"><img width="2064" height="2752" loading="lazy" src="/assets/archive/walnut.webp" alt="Walnut shelf in Cinecase"></div></div><div aria-hidden="true"><div class="frame"><img width="2064" height="2752" loading="lazy" src="/assets/archive/black-ash.webp" alt="Black Ash shelf in Cinecase"></div></div><div aria-hidden="true"><div class="frame"><img width="2064" height="2752" loading="lazy" src="/assets/archive/glass.webp" alt="Glass shelf in Cinecase"></div></div><div aria-hidden="true"><div class="frame"><img width="2064" height="2752" loading="lazy" src="/assets/archive/retro-video-store.webp" alt="Retro Video Store shelf in Cinecase"></div></div></div>
+</div></section>
+<section id="tutorials" aria-labelledby="learn-title">
+  <div class="shelf-intro"><div class="kicker">Video tutorials</div>
+    <h2 id="learn-title">Get more out<br><i>of Cinecase.</i></h2>
+    <p>Scan your first disc, bring over a collection or find a film you already own.</p>
+  </div>
+  <div class="featured"><a class="case-link" href="/tutorials/scan-a-barcode.html">
+  <span class="jacket"><img src="/assets/tutorials/cc-012.jpg" width="1080" height="1920" alt=""><span class="runtime">0:18</span></span>
+  <span class="case-name">Scan your first disc</span></a><a class="case-link" href="/tutorials/import-dvd-profiler.html">
+  <span class="jacket"><img src="/assets/tutorials/cc-019.jpg" width="1080" height="1920" alt=""><span class="runtime">0:29</span></span>
+  <span class="case-name">Import a DVD Profiler XML file</span></a><a class="case-link" href="/tutorials/find-a-movie.html">
+  <span class="jacket"><img src="/assets/tutorials/cc-028.jpg" width="1080" height="1920" alt=""><span class="runtime">0:25</span></span>
+  <span class="case-name">Find a movie on your shelf</span></a></div>
+  <a class="cta browse" href="/tutorials/">Browse all 8 tutorials <span aria-hidden="true">→</span></a>
+</section>
+<section id="download" class="download wrap" aria-labelledby="download-title"><div class="bookend"><img class="app-icon" src="/assets/cinecase-app-icon.webp" alt="Cinecase"></div><h2 id="download-title">Organize your movie shelf.<br><i>Find tonight's movie.</i></h2><p>Start free. Import free. Make yourself at home.</p>        <div class="store-actions" aria-label="Store availability">
+          <a class="store-badge-link" href="https://play.google.com/store/apps/details?id=com.blurayshelf.movie_shelf" target="_blank" rel="noopener noreferrer" aria-label="Get Cinecase on Google Play">
+            <img class="store-badge store-badge-google" src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+          </a>
+          <a class="store-badge-link" href="https://apps.apple.com/app/id6789741630" target="_blank" rel="noopener noreferrer" aria-label="Download Cinecase on the App Store">
+            <img class="store-badge store-badge-app" src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
+          </a>
         </div>
-      </div>
-    </div>
-
-    <section id="tour" class="tour" aria-labelledby="tour-title">
-      <div class="tour-stage">
-        <div class="wrap tour-heading"><div><p class="eyebrow">Take a look inside</p><h2 id="tour-title">Make yourself at home.</h2></div><a class="text-link" href="#migration">Skip to importing <span aria-hidden="true">↓</span></a></div>
-        <div class="tour-window wrap">
-          <div class="tour-track">
-            <article class="tour-slide" id="tour-shelf" aria-labelledby="shelf-title">
-              <div class="tour-copy"><p class="chapter">01 / YOUR SHELF</p><h3 id="shelf-title">Looks like the<br>collection you love.</h3><p>Cases, cover art, and the order that makes sense to you. Keep combo packs as one shelf item and switch between covers and spines.</p><p class="detail-note">Your main shelf and Collections are free. Extra libraries are part of Pro.</p><a class="text-link" href="#tour-collection">Next: open a Collection <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image"><video src="assets/tour-shelf.mp4" poster="assets/iphone-shelf.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="Cinecase's Covers view with a personal movie collection"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-collection" aria-labelledby="collection-title">
-              <div class="tour-copy"><p class="chapter">02 / THE FILMS INSIDE</p><h3 id="collection-title">One box.<br>All discs in it.</h3><p>Open a Collection to see the films it holds. Keep trilogies, franchises, and box sets together without losing the individual movies.</p><p class="detail-note">Movie Night can choose individual films inside Collections, too.</p><a class="text-link" href="#tour-stats">Next: get the bigger picture <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image"><video src="assets/tour-collection.mp4" poster="assets/iphone-collection.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="The Lord of the Rings Trilogy Collection open, showing its three films"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-stats" aria-labelledby="stats-title">
-              <div class="tour-copy"><p class="chapter">03 / YOUR COLLECTION, IN FOCUS</p><h3 id="stats-title">Know your shelf.</h3><p>See your collection from a new angle. Explore your formats, genres, decades, and watch history.</p><p class="detail-note">Your collection, at a glance.</p><a class="text-link" href="#tour-movie-night">Next: find your next watch <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image"><video src="assets/tour-stats.mp4" poster="assets/iphone-stats.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="Cinecase statistics showing collection totals and movie formats"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-movie-night" aria-labelledby="movie-night-title">
-              <div class="tour-copy"><p class="chapter">04 / MOVIE NIGHT</p><h3 id="movie-night-title">Find your<br>next watch.</h3><p>When you can't decide, Movie Night picks from the films you own. Start with unwatched films or narrow the choice by genre, runtime, actor, or director.</p><p class="detail-note">Found a keeper? Add the pick to Up Next.</p><a class="text-link" href="#tour-up-next">Next: keep your watch queue <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image tour-image--screen"><video src="assets/tour-movie-night.mp4" poster="assets/iphone-movie-night.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="Movie Night revealing Back to the Future as tonight's pick, with an Add to Up Next button"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-up-next" aria-labelledby="up-next-title">
-              <div class="tour-copy"><p class="chapter">05 / UP NEXT</p><h3 id="up-next-title">Keep track of what<br>you watch next.</h3><p>Keep the films you want to watch in one queue. Arrange them in your own order, see the total runtime, and mark them watched as you go.</p><p class="detail-note">Your next movie is ready when you are.</p><a class="text-link" href="#tour-wishlist">Next: save what you want <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image tour-image--screen"><video src="assets/tour-up-next.mp4" poster="assets/iphone-up-next.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="Up Next showing a four-film watch queue with total runtime, watched controls and reorder handles"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-wishlist" aria-labelledby="wishlist-title">
-              <div class="tour-copy"><p class="chapter">06 / WISHLIST</p><h3 id="wishlist-title">Save it now.<br>Own it later.</h3><p>Keep every title you are hunting for in one list. Search it, add to it, and share the whole list when someone asks what to get you.</p><p class="detail-note">Tap Got it when it makes the shelf.</p><a class="text-link" href="#tour-shared-library">Next: share your shelf <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image tour-image--screen"><video src="assets/tour-wishlist.mp4" poster="assets/iphone-wishlist.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="The Wishlist sheet listing saved titles with a search field, share button and Got it buttons"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-            <article class="tour-slide" id="tour-shared-library" aria-labelledby="shared-library-title">
-              <div class="tour-copy"><p class="chapter">07 / SHARED LIBRARY</p><h3 id="shared-library-title">Show your shelf.<br>Keep your shelf.</h3><p>Send your library to a friend. They open it in Cinecase and browse it read-only, and your own collection is never touched.</p><p class="detail-note">A shared shelf shows an as-of date and is never part of their collection.</p><a class="text-link" href="#migration">Bring your collection over <span aria-hidden="true">→</span></a></div>
-              <figure class="tour-image tour-image--screen"><video src="assets/tour-shared-library.mp4" poster="assets/iphone-shared-library.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="A friend's shared Main Shelf open in viewing mode, with an as-of date and a Leave button"></video><figcaption>Cinecase in action</figcaption></figure>
-            </article>
-          </div>
-        </div>
-        <div class="tour-controls wrap" aria-label="Tour chapters"><div class="chapter-links"><a href="#tour-shelf">01 <span>Your shelf</span></a><a href="#tour-collection">02 <span>Collections</span></a><a href="#tour-stats">03 <span>Your stats</span></a><a href="#tour-movie-night">04 <span>Movie Night</span></a><a href="#tour-up-next">05 <span>Up Next</span></a><a href="#tour-wishlist">06 <span>Wishlist</span></a><a href="#tour-shared-library">07 <span>Shared library</span></a></div><span class="scroll-hint">Scroll to explore <span aria-hidden="true">↓</span></span></div>
-        <div class="tour-progress" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <section id="migration" class="migration" aria-labelledby="migration-title">
-      <div class="wrap migration-layout">
-        <div class="migration-intro"><p class="eyebrow">A fresh start. A familiar collection.</p><h2 id="migration-title">Moving from<br>DVD Profiler?</h2><p class="lead">You've already done the cataloging.<br>Bring it with you.</p><p>Import DVD Profiler XML into Cinecase for free. Get your titles onto your phone without rescanning every disc.</p><a class="button" href="#download">Get Cinecase free <span aria-hidden="true">↗</span></a><p class="detail-note">Available on Android and iPhone.</p></div>
-        <div class="migration-steps">
+<a class="text-link" href="#migration" data-guide="migration">Read the migration guide ↗</a></section>
+  </main><dialog class="guide" id="migration" aria-labelledby="transfer-heading"><div class="guide-top"><h2 id="transfer-heading">Moving from DVD Profiler?</h2><button class="key close" autofocus>Close</button></div><div class="guide-body"><div class="migration-steps">
           <article class="migration-step"><span class="step-number">01</span><h3>Export your collection.</h3><p>Save an XML export from DVD Profiler and transfer the file to your phone. Keep your original export as a backup.</p><span class="file-label">DVD Profiler · .xml</span></article>
           <article class="migration-step"><span class="step-number">02</span><h3>Choose it in Cinecase.</h3><p>Open <strong>Settings → Data → Import from another app</strong>, then select your XML file. (Before Cinecase 1.10, the section is called Your data.)</p><p class="detail-note">Import happens in the app. No need to upload your collection to this website.</p></article>
           <article class="migration-step"><span class="step-number">03</span><h3>Review. Import. Settle in.</h3><p>Check the preview and its duplicate or skipped-row counts before you confirm. Your supported box sets come with their films.</p><a class="text-link" href="#migration-details">See what transfers <span aria-hidden="true">↓</span></a></article>
         </div>
-      </div>
       <div class="wrap migration-faq" id="migration-details">
-        <p class="eyebrow">Before you move</p>
-        <details><summary>What carries over from DVD Profiler?</summary><div><p>Supported fields include titles, production years, formats, editions, and retail barcodes. Supported multi-film box-set relationships become Collections with films inside. Special features and Easter eggs come across as each title's Bonus and features.</p><p>Not every DVD Profiler field transfers. Nested box sets and single-child profiles are not grouped the same way. Keep your original export and review the import preview before confirming.</p></div></details>
-        <details><summary>Do I need Pro to import?</summary><div><p>No. Imports and exports are free. The core collection experience stays free, with an optional one-time Pro purchase for extras such as batch scanning, extra libraries, and Google Drive sync.</p></div></details>
-        <details><summary>Coming from a different app?</summary><div><p>Cinecase also accepts CLZ XML or CSV, My Movies CSV, Letterboxd watched or watchlist CSV, and generic CSV. The import preview helps you check what Cinecase recognized before adding it.</p><p>Export support and fields vary by app. A Letterboxd watchlist arrives as your wishlist, and a Letterboxd import is not a full diary transfer.</p></div></details>
-        <details><summary>Can I take my collection with me later?</summary><div><p>Yes. Backup and export remain free, so you can keep a copy of your data. No account is required for the basic local shelf.</p></div></details>
+        <p class="kicker">Before you move</p><div class="answers">
+        <details><summary>What carries over from DVD Profiler?</summary><p>Supported fields include titles, production years, formats, editions, and retail barcodes. Supported multi-film box-set relationships become Collections with films inside. Special features and Easter eggs come across as each title's Bonus and features.</p><p>Not every DVD Profiler field transfers. Nested box sets and single-child profiles are not grouped the same way. Keep your original export and review the import preview before confirming.</p></details>
+        <details><summary>Do I need Pro to import?</summary><p>No. Imports and exports are free. The core collection experience stays free, with an optional one-time Pro purchase for extras such as batch scanning, extra libraries, and Google Drive sync.</p></details>
+        <details><summary>Coming from a different app?</summary><p>Cinecase also accepts CLZ XML or CSV, My Movies CSV, Letterboxd watched or watchlist CSV, and generic CSV. The import preview helps you check what Cinecase recognized before adding it.</p><p>Export support and fields vary by app. A Letterboxd watchlist arrives as your wishlist, and a Letterboxd import is not a full diary transfer.</p></details>
+        <details><summary>Can I take my collection with me later?</summary><p>Yes. Backup and export remain free, so you can keep a copy of your data. No account is required for the basic local shelf.</p></details></div>
       </div>
-    </section>
-    <section id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Made for physical media</p>
-          <h2 id="features-title">The details collectors actually care about.</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature feature-major"><span>MOVIE NIGHT</span><h3>Let your shelf decide</h3><p>Start with unwatched films, narrow the choice, and reveal one equal-odds pick. Films inside Collections stay individually eligible.</p></article>
-          <article class="feature"><span>01</span><h3>Scan or add manually</h3><p>Use a barcode when it works, or search by title when a j-card or code is missing.</p></article>
-          <article class="feature"><span>02</span><h3>Movies and TV</h3><p>Track films, series, seasons, multi-season cases, complete series, and limited series.</p></article>
-          <article class="feature"><span>03</span><h3>Your artwork</h3><p>Use custom covers for individual releases, Steelbooks, slipcovers, and Collections.</p></article>
-          <article class="feature"><span>04</span><h3>Flexible libraries</h3><p>Keep your main shelf free, then use Pro for extra libraries and moving titles between rooms, formats, or categories. Sort automatically or drag cases yourself.</p></article>
-          <article class="feature"><span>05</span><h3>Watch and find</h3><p>Track history, ratings, favourites, notes, and loans. Search titles, actors, and directors.</p></article>
-          <article class="feature"><span>06</span><h3>Private by default</h3><p>No account is required for the basic shelf. No ads and no third-party tracking.</p></article>
-        </div>
-      </div>
-    </section>
 
-    <section id="free">
-      <div class="wrap">
-        <div class="free-panel">
-          <div>
-            <p class="eyebrow">A real free app, not a trial</p>
-            <h2>The shelf stays useful without a subscription.</h2>
-            <p>The core collection experience, imports, and exports are free forever. Sign in only when you choose an account-based feature. Your collection remains local unless you enable Google Drive sync.</p>
-          </div>
-          <div class="price-note">
+    </div></dialog><dialog class="guide" id="plans" aria-labelledby="plans-heading"><div class="guide-top"><h2 id="plans-heading">Free and Pro</h2><button class="key close" autofocus>Close</button></div><div class="guide-body"><h3>Free forever</h3><div class="benefits"><p>Your main shelf and Collections are free. Extra libraries are part of Pro.</p><p>No account is required for the basic shelf. No ads and no third-party tracking.</p><p>Track films, series, seasons, multi-season cases, complete series, and limited series.</p><p>Use custom covers for individual releases, Steelbooks, slipcovers, and Collections.</p><p>Single scans, imports and exports are free.</p></div><div class="price-note">
             <strong>Optional lifetime Pro</strong>
             <ul>
               <li>One purchase, not a recurring bill</li>
@@ -393,49 +164,20 @@
               <li>Duplicate cleanup</li>
               <li>Localized price shown by your app store</li>
               <li>Your free collection is never held hostage</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="tutorials" aria-labelledby="learn-title">
-  <div class="shelf-intro"><div class="kicker">Video tutorials</div>
-    <h2 id="learn-title">Get more out<br><i>of Cinecase.</i></h2>
-    <p>Scan your first disc, bring over a collection or find a film you already own.</p>
-  </div>
-  <div class="featured"><a class="case-link" href="/tutorials/scan-a-barcode.html">
-  <span class="jacket"><img src="/assets/tutorials/cc-012.jpg" width="720" height="1280" alt=""><span class="runtime">0:18</span></span>
-  <span class="case-name">Scan your first disc</span></a><a class="case-link" href="/tutorials/import-dvd-profiler.html">
-  <span class="jacket"><img src="/assets/tutorials/cc-019.jpg" width="720" height="1280" alt=""><span class="runtime">0:29</span></span>
-  <span class="case-name">Import a DVD Profiler XML file</span></a><a class="case-link" href="/tutorials/find-a-movie.html">
-  <span class="jacket"><img src="/assets/tutorials/cc-028.jpg" width="720" height="1280" alt=""><span class="runtime">0:25</span></span>
-  <span class="case-name">Find a movie on your shelf</span></a></div>
-  <a class="cta browse" href="/tutorials/">Browse all 8 tutorials <span aria-hidden="true">→</span></a>
-</section>
-
-    <section id="download" class="download wrap" aria-labelledby="download-title"><p class="eyebrow">Your collection's next chapter</p><h2 id="download-title">Bring the shelf.<br>Find tonight's movie.</h2><p>Start free. Import free. Make yourself at home.</p>        <div class="store-actions" aria-label="Store availability">
-          <a class="store-badge-link" href="https://play.google.com/store/apps/details?id=com.blurayshelf.movie_shelf" target="_blank" rel="noopener noreferrer" aria-label="Get Cinecase on Google Play">
-            <img class="store-badge store-badge-google" src="assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-          </a>
-          <a class="store-badge-link" href="https://apps.apple.com/app/id6789741630" target="_blank" rel="noopener noreferrer" aria-label="Download Cinecase on the App Store">
-            <img class="store-badge store-badge-app" src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
-          </a>
-        </div>
-<a class="text-link" href="#migration">Read the migration guide ↑</a></section>
-  </main>
+            </ul></div><h3>Flexible libraries</h3><p>Keep your main shelf free, then use Pro for extra libraries and moving titles between rooms, formats, or categories. Sort automatically or drag cases yourself.</p></div></dialog>
 
   <footer>
     <div class="wrap footer-row">
       <div>© 2026 Canadilian Soft. Cinecase is an independent app.</div>
       <div class="footer-links">
         <a href="/tutorials/">Tutorials</a>
-        <a href="privacy-policy/">Privacy policy</a>
-        <a href="terms-of-use/">Terms of use</a>
-        <a href="account-deletion/">Account deletion</a>
+        <a href="https://canadilian.com/privacy-policy/">Privacy policy</a>
+        <a href="https://canadilian.com/terms-of-use/">Terms of use</a>
+        <a href="https://canadilian.com/account-deletion/">Account deletion</a>
         <a href="mailto:canadiliansoft@gmail.com">Support</a>
       </div>
     </div>
     <div class="wrap trademark-credit">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</div>
   </footer>
-</body>
-</html>
+<div id="flights" aria-hidden="true" inert></div>
+</body></html>
