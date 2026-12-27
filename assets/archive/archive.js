@@ -203,7 +203,8 @@ const players=chapters.map(chapter=>{
   }
   function change(){
     const step=Number(chapter.dataset.step);
-    const next={tour:['import','batch'],features:['search','box'],night:['pick'],free:['shelf']}[chapter.id][step];
+    const next=chapter.id==='free' ? 'shelf' :
+      {tour:['import','batch'],features:['search','box'],night:['pick']}[chapter.id][step];
     if(next===key)return;
     requested=manual=hold=done=false;
     video.pause();

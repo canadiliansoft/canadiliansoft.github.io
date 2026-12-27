@@ -95,7 +95,7 @@ h2{font-size:min(10.7vw,62px);margin:15px 0}
 .store-actions{justify-content:center;margin:0;gap:0}
 .store-actions img{height:min(10.5vw,46px)}
 .store-actions .store-badge-google{height:min(15.75vw,69px)}
-.showcase{width:min(98%,525px);margin:8px auto 6px;order:3}
+.showcase{width:min(93vw,650px);justify-self:center;margin:8px 0 0;order:3}
 .tablet{transform:rotateY(-5deg) rotateZ(1deg)}
 .intro small{order:4;font-size:12px}
 .import{order:5;margin:0;display:grid;justify-content:center;font-size:13px}
@@ -127,7 +127,7 @@ h1{font-size:min(4.8vw,68px)}
 .tablet{padding:3.6%}
 }
 @media(max-width:540px){
-#hero{padding-top:25px;gap:12px}
+#hero{padding-block:25px 20px;gap:12px}
 .showcase{margin-top:3px}
 }
 .phone{container-type:inline-size;background:#12100d}
@@ -167,7 +167,7 @@ body:has(#zoom[open]){overflow:hidden}
 @media(max-width:540px){
   .glass{aspect-ratio:3/4;border-radius:5.3% / 4%}
   .tablet{border-radius:8% / 6%;padding:3.3%}
-  .hint{margin-top:23px;gap:7px}
+  .hint{margin-top:16px;gap:7px}
   .hint button{padding-inline:12px;font-size:13px}
   .pan img{min-width:680px}
 }
@@ -317,7 +317,7 @@ body:has(.guide[open]){overflow:hidden}
 #free .sample-label{margin:-4px 0 -18px}
 #free .choices{display:grid;grid-template-columns:1fr 1fr;margin:0}
 #free .guide-link{align-self:start}
-.gallery{width:71%;margin-block:14px}
+.gallery{width:98%;transform:rotate(-1deg)}
 .caption{bottom:10%;right:0}
 .caption small{font-size:2.8cqw}
 .ticket{width:44%}
@@ -438,7 +438,16 @@ main>section.chapter{isolation:auto}
 .chapter .story,.chapter .story>*{position:relative;z-index:7}
 @media(max-width:780px){
   .chapter .visual{--device:min(91cqw,340px,37svh);margin:55px auto 74px}
-  .finishes{min-height:min(149vw,680px,76svh)}
+  #free .finishes{
+    width:min(100%,480px);min-height:0;margin-block:0 54px;
+    --device:min(83cqw,340px,37svh)
+  }
+  /* Fit the portrait recording and the interactive tablet in one stable slot. */
+  #free .gallery{min-height:calc(var(--device) * 103 / 54 + 20px);padding-block:24px;}
+  #free .gallery>div{align-self:center}
+  #free .transport{bottom:-53px}
+  #free .guide-link{order:5}
+  #free .onward{order:6;margin-top:0}
   #tour .screening,.finishes .screening{right:50%;translate:50% -50%;transform:none}
   #night .phone,.stage .phone.demo{transform:none}
   #tour .showing .folder,.finishes.showing .gallery{opacity:0;visibility:hidden}
