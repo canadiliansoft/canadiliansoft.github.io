@@ -1,0 +1,149 @@
+@font-face{font-family:TutorialInter;src:url(/assets/tutorials/InterVariable.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:TutorialOswald;src:url(/assets/tutorials/Oswald.ttf);font-weight:200 700;font-display:swap}
+#tutorials{--ink:#19110c;--ivory:#fff0d3;--brass:#f6ba72;--line:#edbf852b;--muted:#dfcdb8;--pad:max(5.7vw,calc(50vw - 635px));scroll-behavior:smooth;scroll-padding-top:80px}
+#tutorials{padding:clamp(64px,7vw,106px) var(--pad);border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+#tutorials a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+:where(#tutorials) h2{font:650 min(5.4vw,77px)/1.08 TutorialOswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+:where(#tutorials) h2{margin:21px 0 25px}
+#tutorials i{font-style:normal;color:var(--brass)}
+:where(#tutorials) p{color:var(--muted);margin:12px 0;max-width:53ch;text-wrap:pretty}
+#tutorials .kicker{color:var(--brass);font:700 12px/1.5 TutorialInter;letter-spacing:.16em;text-transform:uppercase;margin:0}
+#tutorials .kicker:before{display:inline-block;content:'';vertical-align:middle;width:28px;height:2px;background:var(--brass);margin-right:12px}
+#tutorials .cta{border:1px solid #ad7c4a75;background:linear-gradient(#493426,#2a1e16);box-shadow:inset 0 1px #fff2,0 4px #100a07,0 6px 10px #0005;border-radius:9px;color:#fff0d8;font:650 14px/1.2 TutorialInter;padding:13px 17px;display:inline-block;transition:filter .18s,transform .15s,box-shadow .15s}
+#tutorials .cta{background:linear-gradient(#ffdb9e,#e6a75d);border-color:#e8b16e;color:var(--ink);box-shadow:inset 0 1px #fff9,0 4px #905427,0 7px 14px #0006}
+#tutorials .cta:hover{filter:brightness(1.14)}
+#tutorials .cta:active{transform:translateY(3px);box-shadow:0 1px #120b07,inset 0 2px 5px #30150554}
+#tutorials{font:16px/1.57 TutorialInter,Arial,sans-serif;color:var(--ivory);overflow:clip}
+:where(#tutorials) h2{color:var(--ivory)}
+#tutorials:before,#tutorials:after{content:"";position:absolute;inset:0 0 auto;height:clamp(18px,2.05vw,33px);background:url(/assets/tutorials/walnut.png) center/100% 100%;box-shadow:0 8px 14px #09040270;pointer-events:none}
+#tutorials:after{inset:auto 0 0}
+@media(max-width:1000px){.nav-links{display:none}.mobile-nav{display:block}}
+@media(max-width:780px){#tutorials .cta{font-size:12px;padding:10px}#tutorials .kicker{font-size:10px}}
+/* A shelf of portrait lesson covers, shared by the homepage and library. */
+#links{gap:clamp(16px,2vw,34px)}
+#links [aria-current="page"],.crumb a,.up-next>a:first-child{color:var(--brass)}
+#tutorials,.rack,.catalog-head,.lesson,.up-next{
+  background:radial-gradient(ellipse at 67% 16%,#804b2352,transparent 65%),linear-gradient(110deg,#160e09,#25170f);
+  padding-inline:var(--pad)
+}
+#tutorials{display:grid;grid-template-columns:32% minmax(0,1fr);align-content:center;column-gap:6%;padding-block:clamp(95px,9vw,145px) clamp(130px,11vw,184px)}
+.shelf-intro{align-self:end}
+.shelf-intro h2{font-size:clamp(44px,4.5vw,73px);line-height:1.04}
+.shelf-intro p{max-width:36ch;font-size:clamp(16px,1.25vw,19px)}
+.browse{justify-self:start;align-self:start;margin-top:18px;display:flex;align-items:center;gap:20px}
+.browse span,.next-lesson b{font-size:1.4em}
+.featured,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.4vw,38px);position:relative}
+.featured{grid-area:1/2/3;align-self:center}
+.featured:after,.rack:after{
+  content:'';position:absolute;top:calc(100% - 63px);height:clamp(15px,1.5vw,25px);
+  left:-4%;width:108%;background:url(/assets/tutorials/walnut.png) center/100% 100%;border-radius:3px;box-shadow:0 13px 19px #08030088;pointer-events:none
+}
+.case-link{display:grid;grid-template-rows:auto 74px;min-width:0;position:relative;align-content:start}
+.jacket{
+  position:relative;display:block;aspect-ratio:9/16;min-width:0;width:100%;border-radius:5% / 3%;
+  background:#231812;box-shadow:0 3px 4px #070300,0 12px 30px #0007,-4px 0 0 #39271d,-6px 0 0 #110d09;
+  transition:transform .3s ease,box-shadow .3s
+}
+.jacket img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.jacket:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#fff3,transparent 2%,#10080355 3%,transparent 5%),linear-gradient(125deg,transparent 42%,#fff2 49%,transparent 57%) 100% 0/320% 100%;box-shadow:inset 0 1px 2px #fff8,inset 0 -3px 4px #000a;transition:background-position .5s}
+.case-link:is(:hover,:focus-visible) .jacket{transform:translateY(-9px) rotate(-1.5deg);box-shadow:-4px 1px #5a4131,-6px 1px #0d0704,0 18px 28px #090502c2}
+.case-link:is(:hover,:focus-visible) .jacket:after{background-position:0 0,0 0}
+.runtime,.start,.instructions button{display:flex;align-items:center;justify-content:center;gap:7px}
+.runtime{position:absolute;bottom:4%;right:5%;font:650 13px TutorialInter;color:#fff9e9;background:#0e0906eb;border:1px solid #ffda9980;border-radius:6px;padding:6px 9px;box-shadow:0 2px 5px #0006}
+.runtime:before,.start span,.instructions button:before{content:'';width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--brass)}
+.case-name{display:block;text-align:center;align-self:start;margin:38px auto 0;font-size:clamp(15px,1.16vw,18px);line-height:1.28;font-weight:650;text-wrap:balance}
+.case-link:is(:hover,:focus-visible) .case-name{color:var(--brass)}
+.learn main{overflow:clip}
+.catalog-head{padding-block:64px 24px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#6436135e,transparent 72%),#160e09}
+.catalog-head .kicker:after{content:'';display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-left:12px}
+.catalog-head h1{margin:14px 0;font-size:clamp(46px,5vw,76px)}
+.rack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-block:28px 64px;background:radial-gradient(ellipse at 25% 45%,#6a3d2144,transparent 53%),radial-gradient(ellipse at 75% 45%,#6a3d2144,transparent 53%),#160e09}
+.rack:after{width:100%;left:0;top:calc(100% - 132px)}
+.topic h2{font:650 clamp(23px,2vw,33px)/1.2 TutorialOswald;letter-spacing:-.01em;display:flex;align-items:center;gap:13px;margin:0 0 23px}
+.topic h2 span{font:700 13px TutorialInter;color:var(--brass);border:1px solid #a5774e;border-radius:50%;padding:8px;line-height:1;box-shadow:inset 0 0 0 3px #23140a,0 2px 6px #0009}
+.topic h2:after{content:'';height:1px;flex:1;background:var(--line)}
+.pair{grid-template-columns:1fr 1fr;gap:11%;padding-inline:3%}
+.lesson{display:grid;grid-template-columns:41% minmax(0,1fr);column-gap:7%;padding-block:clamp(42px,5vw,86px);align-items:start}
+.lesson-head{grid-column:2;align-self:end}
+.crumb,.meta{display:flex;align-items:center;gap:13px;font-size:14px;color:var(--muted);font-weight:550}
+.crumb span{color:#99724b}
+.lesson h1{font-size:clamp(42px,4.5vw,68px);line-height:1.06;max-width:17ch;text-wrap:balance;margin:20px 0}
+.lesson h1 i{white-space:normal}
+.meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.meta span{color:var(--brass)}
+.player{grid-area:1/1/3;justify-self:center;align-self:center;width:min(100%,40svh,425px);min-width:min(100%,285px);text-align:center}
+.screen{position:relative;isolation:isolate;background:black;border-radius:8% / 4.5%;overflow:hidden;box-shadow:0 0 0 6px #090706,0 0 0 8px #b09070,0 0 0 10px #251810,0 24px 46px #070401b3}
+.screen video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.start{position:absolute;inset:0;margin:auto;width:23%;aspect-ratio:1;height:fit-content;border-radius:50%;background:linear-gradient(145deg,#ffe2a6,#df9041);border:2px solid #ffe1ac;box-shadow:0 4px #85451a,0 7px 20px #000b;transition:scale .2s}
+.start:hover{scale:1.08}
+.start:focus-visible{outline-offset:-6px}
+.start span{margin-left:6%;border-width:13px 0 13px 21px;border-left-color:#2d190a}
+.start[hidden]{display:none}
+.fallback{display:inline-block;margin-top:28px;font-size:14px;color:var(--brass)}
+.instructions{grid-column:2}
+.instructions ol{list-style:none;padding:0;margin:30px 0 22px;border-top:1px solid var(--line)}
+.instructions li{display:grid;grid-template-columns:auto 1fr;gap:21px;align-items:start;padding:19px 0;border-bottom:1px solid var(--line)}
+.instructions h2{font:700 19px/1.3 TutorialInter;letter-spacing:-.02em;text-transform:none;margin:0 0 4px}
+.instructions p{margin:0;font-size:16px;line-height:1.55}
+.instructions b,.instructions strong{color:var(--ivory);font-weight:650}
+.instructions button{font:650 14px TutorialInter;color:#ffd89d;padding:10px 12px;border:1px solid #986939;border-radius:9px;box-shadow:0 3px #110b07;background:linear-gradient(#4e331d,#2a1b11);min-height:42px}
+.instructions button[aria-current],.instructions button:hover{color:#221006;background:linear-gradient(#ffdfab,#dd8f3d)}
+.instructions button[aria-current]:before,.instructions button:hover:before{border-left-color:currentColor}
+.instructions aside{font-size:15px;color:var(--muted);border-left:3px solid var(--brass);padding-left:18px;max-width:60ch}
+.up-next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:28px;border-top:1px solid var(--line);background:#1c120c}
+.next-lesson{display:flex;gap:18px;align-items:center;font-size:18px;font-weight:650;line-height:1.3}
+.next-lesson img{width:54px;aspect-ratio:9/16;border-radius:5px}
+.next-lesson small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--brass);margin-bottom:5px}
+.next-lesson:hover,.fallback:hover,.crumb a:hover{color:#fff}
+@media(max-width:1000px){
+  #tutorials{grid-template-columns:1fr;text-align:center;gap:24px}
+  .shelf-intro p{margin:10px auto;max-width:44ch}
+  .shelf-intro h2{margin:14px 0}
+  .shelf-intro br{display:none}
+  .shelf-intro i:before{content:' '}
+  .featured{grid-area:auto;max-width:680px;width:100%;justify-self:center}
+  .browse{justify-self:center;margin:0}
+  .lesson{column-gap:5%}
+  .player{align-self:start;position:sticky;top:110px}
+}
+@media(max-width:780px){
+  .catalog-head{padding-block:36px 14px}
+  .catalog-head h1{font-size:clamp(39px,9.8vw,60px);line-height:1.07;text-wrap:balance}
+  .catalog-head h1 i{display:block}
+  .rack{display:block;padding-block:0}
+  .rack:after{display:none}
+  .topic{position:relative;max-width:460px;margin:auto;padding:22px 0 34px}
+  .topic:after{content:'';position:absolute;bottom:94px;left:50%;translate:-50%;width:100vw;height:15px;background:url(/assets/tutorials/walnut.png) center/100% 100%;box-shadow:0 8px 16px #0008}
+  .topic h2{font-size:24px;margin-bottom:19px}
+  .pair{gap:9%;padding-inline:1%}
+  .case-name{margin-top:28px;font-size:15px}
+  .runtime{font-size:12px;padding:5px 6px}
+  .lesson{display:flex;flex-direction:column;gap:26px;padding-block:30px 42px}
+  .lesson-head{width:100%}
+  .lesson h1{font-size:clamp(38px,10vw,54px);margin:14px 0;max-width:none}
+  .player{min-width:0;width:min(74vw,32svh,300px);position:static;align-self:center;margin-top:6px}
+  .crumb,.meta{gap:10px;font-size:13px}
+  .instructions ol{margin:0 0 20px}
+  .instructions li{gap:14px}
+  .instructions button{padding:8px;font-size:13px}
+  .instructions h2{font-size:17px}
+  .instructions p{font-size:15px}
+  .up-next{flex-direction:column-reverse;align-items:stretch;font-size:14px}
+  .next-lesson{font-size:16px}
+  .next-lesson b{margin-left:auto}
+  #tutorials{padding-block:74px 114px}
+}
+@media(max-width:560px){
+  .shelf-intro h2{font-size:clamp(37px,10vw,52px)}
+  .shelf-intro br{display:block}
+  .shelf-intro i:before{content:none}
+  .featured{grid-template-columns:44% 1fr;grid-template-rows:auto auto;gap:12px 18px;text-align:left}
+  .featured .case-link:first-child{grid-row:1/3;grid-template-rows:auto 1fr}
+  .featured .case-link:not(:first-child){grid-template-columns:38% 1fr;grid-template-rows:auto;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:10px}
+  .featured .case-name{font-size:clamp(13px,3.6vw,16px);margin-top:12px;text-align:left}
+  .featured .case-link:not(:first-child) .case-name{margin-top:0}
+  .featured .case-link:not(:first-child) .runtime{font-size:10px;padding:2px 4px;right:2px;gap:3px}
+  .featured .case-link:not(:first-child) .runtime:before{border-width:3px 0 3px 5px}
+  .featured:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.jacket,.jacket:after,.start{transition:none}}
