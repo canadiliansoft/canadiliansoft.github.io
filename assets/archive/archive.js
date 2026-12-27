@@ -156,7 +156,7 @@ motion.addEventListener('change',queue);
 // One player per chapter. Keep the app screenshots underneath so manual
 // exploration and the end of a demonstration return to the selected state.
 const titles={
-  import:'DVD Profiler import',batch:'Batch scan',search:'Title search',
+  import:'DVD Profiler import',batch:'Batch scan',location:'Disc location search',
   box:'Box sets',pick:'Movie Night',shelf:'Spines and covers'
 };
 const players=chapters.map(chapter=>{
@@ -204,7 +204,7 @@ const players=chapters.map(chapter=>{
   function change(){
     const step=Number(chapter.dataset.step);
     const next=chapter.id==='free' ? 'shelf' :
-      {tour:['import','batch'],features:['search','box'],night:['pick']}[chapter.id][step];
+      {tour:['import','batch'],features:['location','box'],night:['pick']}[chapter.id][step];
     if(next===key)return;
     requested=manual=hold=done=false;
     video.pause();
