@@ -306,8 +306,8 @@ function fly(){
     const disc=kind==='disc';
     const x0=Math.max(54,centre+(start-.5)*span);
     const x1=centre+(end-.5)*span;
-    const y0=disc ? 2 : narrow ? -33 : -49;
-    const y1=icon ? landing.top+landing.height/2-seam : narrow ? 49 : disc ? 26 : 52;
+    const y0=disc ? Math.min(42,span*.08) : narrow ? -33 : -49;
+    const y1=icon ? landing.top+landing.height/2-seam : narrow ? 49 : disc ? Math.min(42,span*.03) : 52;
     const launch=Math.max(-scrollY,seam+y0-innerHeight*.95);
     const land=Math.min(limit-scrollY,seam+y1-Math.max(145,innerHeight*.22));
     const t=land<=launch ? Number(land<=0) : clamp(-launch/(land-launch));

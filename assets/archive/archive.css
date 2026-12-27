@@ -460,7 +460,7 @@ main>section.chapter{isolation:auto}
 
 /* Let the objects cross the plank in open space, clear of both chapters. */
 @media(prefers-reduced-motion:no-preference){
-  .formats{padding-bottom:clamp(84px,18vw,108px)}
+  .formats{padding-bottom:clamp(30px,5vw,46px)}
   main .chapter,main .chapter.reverse{padding-block:clamp(135px,12vw,174px) clamp(126px,10vw,148px)}
   main .chapter .visual{margin-bottom:76px}
 }
