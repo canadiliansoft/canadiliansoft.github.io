@@ -214,7 +214,7 @@ const players=chapters.map(chapter=>{
       (key==='batch'?phone:frame).append(video);
       video.setAttribute('aria-label',titles[key]+' demonstration');
       if(video.parentNode===frame && extra)video.poster='/assets/archive/demos/'+key+'.jpg';
-      video.src='/assets/archive/demos/'+key+'.mp4';
+      video.src='/assets/archive/demos/'+key+'.mp4?v=2';
     }
     video.load();
     sync();
