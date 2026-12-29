@@ -16,9 +16,9 @@ a{color:#b47a35}strong{font-weight:700}
 </head>
 <body>
 <h1>Cinecase - Privacy Policy</h1>
-<p class="muted"><em>Last updated: 22 December 2026</em></p>
+<p class="muted"><em>Last updated: 29 December 2026</em></p>
 
-<p>Cinecase ("the app", "we") is a local-first movie/Blu-ray collection app. This policy explains what data the app handles, where it goes, and the choices you have. <strong>In plain terms: your collection lives on your device unless you choose Google Drive sync; optional Google sign-in for shared scan lookups does not send your collection to us. We do not store or sell your library.</strong></p>
+<p>Cinecase ("the app", "we") is a local-first movie/Blu-ray collection app. This policy explains what data the app and our website handle, where it goes, and the choices you have. <strong>In plain terms: your collection lives on your device unless you choose Google Drive sync; optional Google sign-in for shared scan lookups does not send your collection to us. We do not store or sell your library.</strong></p>
 
 <h2>Who we are</h2>
 <p>Developer: <strong>Canadilian Soft</strong><br>Contact: <strong>canadiliansoft@gmail.com</strong></p>
@@ -32,6 +32,7 @@ a{color:#b47a35}strong{font-weight:700}
 <li>If you <strong>share a library</strong> with someone, the file goes straight from your device to the destination you pick. When they open it, their Cinecase looks up posters for its titles through our lookup service, which keeps only hashed search text, as described under "Sharing a library with someone".</li>
 <li>Cinecase uses a small backend lookup service for public barcode/movie metadata so API keys stay off your device; it does not store your library.</li>
 <li>The app contains <strong>no advertising, no analytics SDKs, and no third-party trackers</strong>. Cinecase may send limited first-party product events, described below, to help improve scanning, import, sync, and upgrade flows.</li>
+<li>Our <strong>website</strong> counts visits to its homepage and tutorials with Cloudflare Web Analytics, which does not use cookies. It is separate from the app. See "When you visit our website".</li>
 <li>Some features send data to <strong>third-party services</strong> (TMDb, a barcode lookup service, optional Google Sign-In, and, only if you turn on cloud sync, your own Google Drive). These are described below.</li>
 <li>If you contact support from inside the app, Cinecase writes the message for you and hands it to <strong>your own email app</strong>. It is not sent by us and we keep no copy, and you can read and edit every part of it before sending.</li>
 </ul>
@@ -67,11 +68,22 @@ a{color:#b47a35}strong{font-weight:700}
 
 <p><strong>7. First-party product events</strong> - Cinecase may send a small set of product events to understand whether core flows are working, such as scan started, scan succeeded, scan failed, import started, import completed, paywall viewed, purchase started, purchase completed, sync enabled, restore attempted, correction shared, a support report being started or its email/copy hand-off outcome, the free batch scan adds being started or used up, Pro being bought from the batch scan screen, or a change of the Cover style display setting (Cases or Flat). These events include only the event name plus coarse platform and app version metadata. They do <strong>not</strong> include movie titles, barcodes, TMDb IDs, poster paths, ratings, reviews, shelf names, notes, loan details, or collection contents. You can turn product diagnostics off in the app settings. If the device is temporarily offline, Cinecase may keep up to 100 of these same coarse events on the device and retry them when a connection becomes available. The pending queue contains no additional fields, drops its oldest entries when full, and is cleared immediately if you turn product diagnostics off.</p>
 
+<h2>When you visit our website</h2>
+<p>This section covers canadilian.com, not the app.</p>
+<ul>
+<li><strong>Visit counts:</strong> the homepage and tutorial pages load a small script from <strong>Cloudflare Web Analytics</strong>. It gives us estimated visits and page views, the visitor's country, the type of device, browser and operating system, and how quickly the page loaded. Cloudflare also receives the address of the page you are on and, when your browser shares it, the page that linked to us. Cloudflare says it does not log the part of an address after a question mark. We see combined figures, not who you are, and we do not connect them to the app or your collection.</li>
+<li><strong>No cookies:</strong> Cloudflare says this service does not use cookies or local storage, and does not fingerprint visitors by IP address or browser details. Like any web request, loading the script sends your IP address and browser details to Cloudflare. Cloudflare says it discards the IP address and does not store it in its core databases or logs. The data may be processed outside your country. See Cloudflare's privacy policy at cloudflare.com/privacypolicy.</li>
+<li><strong>Pages without the counter:</strong> this policy, the terms of use, the account deletion page, and the page that opens when someone shares a library with you.</li>
+<li><strong>Hosting:</strong> the website is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes. See GitHub's privacy statement at docs.github.com.</li>
+</ul>
+<p>You can block the counter with a content blocker, and the website will work the same.</p>
+
 <h2>What we collect</h2>
-<p>We do not collect or store your movie collection. Cinecase has no email/password account, advertising, or third-party tracking. Optional Google sign-in creates an opaque Cinecase identity for shared-registry requests. The metadata lookup service handles the public barcode/search data needed to make lookups work; the hashed IP address, hashed search or cast-lookup key, and date used to rate-limit metadata lookups; and, for rate-limited first-time barcode resolution, either that hashed IP address or an opaque Google user id; and, for user-approved corrections, that opaque Google user id. Turning on the free shared-scan identity sign-in does not transmit your collection and does not grant Drive access. Cinecase may store the limited first-party product events described above. Your full collection is transmitted only to your own Google Drive if you enable sync. All such transmission uses encrypted (HTTPS) connections. Custom-cover photos and the on-device poster cache are not collected by Cinecase's developer services. Custom covers may leave the device only inside a user-created/shared JSON backup or the optional backup in the user's own Google Drive; cached posters are excluded from both.</p>
+<p>We do not collect or store your movie collection. The Cinecase app has no email/password account, advertising, or third-party tracking. Optional Google sign-in creates an opaque Cinecase identity for shared-registry requests. The metadata lookup service handles the public barcode/search data needed to make lookups work; the hashed IP address, hashed search or cast-lookup key, and date used to rate-limit metadata lookups; and, for rate-limited first-time barcode resolution, either that hashed IP address or an opaque Google user id; and, for user-approved corrections, that opaque Google user id. Turning on the free shared-scan identity sign-in does not transmit your collection and does not grant Drive access. Cinecase may store the limited first-party product events described above. Your full collection is transmitted only to your own Google Drive if you enable sync. All such transmission uses encrypted (HTTPS) connections. Custom-cover photos and the on-device poster cache are not collected by Cinecase's developer services. Custom covers may leave the device only inside a user-created/shared JSON backup or the optional backup in the user's own Google Drive; cached posters are excluded from both.</p>
 
 <h2>How long we keep things</h2>
 <ul>
+<li>Website visit counts are available to us in Cloudflare for up to six months.</li>
 <li>Hashed metadata-lookup request data, covering both title searches and cast lookups, and first-party product events are scheduled for deletion once they are more than 90 days old.</li>
 <li>Shared scan-database activity linked to your opaque Google user id is kept until you use the account-deletion options below.</li>
 <li>Shared barcode records are community data and carry no link to you after deletion. Film details drawn from TMDb inside those records are kept for as long as the record exists.</li>
